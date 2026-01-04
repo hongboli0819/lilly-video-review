@@ -1,0 +1,25 @@
+import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react-swc";
+import path from "node:path";
+
+export default defineConfig({
+  plugins: [react()],
+  resolve: {
+    alias: {
+      "@": path.resolve(__dirname, "./src"),
+    },
+  },
+  server: {
+    host: "127.0.0.1",
+    port: 8097,
+    strictPort: false,
+  },
+  preview: {
+    port: 8097,
+  },
+  build: {
+    outDir: "dist",
+    sourcemap: true,
+  },
+});
+

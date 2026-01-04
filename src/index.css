@@ -1,0 +1,387 @@
+@import "tailwindcss";
+
+/* ===== 礼来红主题 HSL 变量系统 ===== */
+@theme {
+  /* 字体 */
+  --font-sans: 'Inter', 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-mono: 'Courier New', monospace;
+
+  /* 圆角 */
+  --radius-lg: 0.5rem;
+  --radius-md: 0.375rem;
+  --radius-sm: 0.25rem;
+
+  /* 自定义动画 */
+  --animate-fade-in: fadeIn 0.6s ease-out forwards;
+  --animate-slide-up: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-blob: blob 20s infinite;
+  --animate-pulse-slow: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-shimmer: shimmer 1.5s infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-flow: flow 15s linear infinite;
+  --animate-orbit: orbit 25s linear infinite;
+  --animate-glow: glow 3s ease-in-out infinite;
+  --animate-wave: wave 8s ease-in-out infinite;
+
+  @keyframes fadeIn {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+  }
+
+  @keyframes slideUp {
+    0% { opacity: 0; transform: translateY(20px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes blob {
+    0% { transform: translate(0px, 0px) scale(1); }
+    33% { transform: translate(30px, -50px) scale(1.1); }
+    66% { transform: translate(-20px, 20px) scale(0.9); }
+    100% { transform: translate(0px, 0px) scale(1); }
+  }
+
+  @keyframes shimmer {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(5deg); }
+  }
+
+  @keyframes flow {
+    0% { transform: translateX(-100%) translateY(0); }
+    100% { transform: translateX(100vw) translateY(-50px); }
+  }
+
+  @keyframes orbit {
+    0% { transform: rotate(0deg) translateX(150px) rotate(0deg); }
+    100% { transform: rotate(360deg) translateX(150px) rotate(-360deg); }
+  }
+
+  @keyframes glow {
+    0%, 100% { opacity: 0.4; filter: blur(40px); }
+    50% { opacity: 0.8; filter: blur(60px); }
+  }
+
+  @keyframes wave {
+    0%, 100% { transform: translateX(0) scaleY(1); }
+    25% { transform: translateX(-5%) scaleY(1.05); }
+    50% { transform: translateX(0) scaleY(0.95); }
+    75% { transform: translateX(5%) scaleY(1.05); }
+  }
+
+  /* 礼来红色阶 - 基于 rgb(213, 44, 30) → hsl(5, 75%, 48%) */
+  --color-lilly-50:  hsl(5, 75%, 97%);
+  --color-lilly-100: hsl(5, 70%, 94%);
+  --color-lilly-200: hsl(5, 65%, 85%);
+  --color-lilly-300: hsl(5, 70%, 70%);
+  --color-lilly-400: hsl(5, 73%, 58%);
+  --color-lilly-500: hsl(5, 75%, 48%);   /* 主色 rgb(213,44,30) */
+  --color-lilly-600: hsl(5, 78%, 40%);
+  --color-lilly-700: hsl(5, 80%, 32%);
+}
+
+/* ===== HSL 颜色变量系统 ===== */
+:root {
+  /* 基础语义颜色 */
+  --background: 5 60% 97%;
+  --foreground: 0 0% 10%;
+
+  /* Primary - 礼来红 */
+  --primary: 5 75% 48%;
+  --primary-foreground: 0 0% 100%;
+
+  /* Secondary */
+  --secondary: 5 30% 95%;
+  --secondary-foreground: 5 75% 30%;
+
+  /* Muted */
+  --muted: 5 20% 94%;
+  --muted-foreground: 0 0% 45%;
+
+  /* Accent */
+  --accent: 5 75% 48%;
+  --accent-foreground: 0 0% 100%;
+
+  /* Card */
+  --card: 0 0% 100%;
+  --card-foreground: 0 0% 10%;
+
+  /* Popover */
+  --popover: 0 0% 100%;
+  --popover-foreground: 0 0% 10%;
+
+  /* Border / Input / Ring */
+  --border: 5 20% 88%;
+  --input: 5 20% 88%;
+  --ring: 5 75% 48%;
+
+  /* Destructive */
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 100%;
+
+  /* Border Radius */
+  --radius: 0.75rem;
+}
+
+/* ===== 暗色模式 ===== */
+.dark {
+  --background: 0 0% 8%;
+  --foreground: 5 30% 95%;
+
+  --primary: 5 75% 55%;
+  --primary-foreground: 0 0% 100%;
+
+  --secondary: 0 0% 15%;
+  --secondary-foreground: 5 30% 90%;
+
+  --muted: 0 0% 15%;
+  --muted-foreground: 5 20% 65%;
+
+  --accent: 5 75% 55%;
+  --accent-foreground: 0 0% 100%;
+
+  --card: 0 0% 12%;
+  --card-foreground: 5 30% 95%;
+
+  --popover: 0 0% 12%;
+  --popover-foreground: 5 30% 95%;
+
+  --border: 0 0% 20%;
+  --input: 0 0% 20%;
+  --ring: 5 75% 55%;
+
+  --destructive: 0 62% 50%;
+  --destructive-foreground: 0 0% 100%;
+}
+
+/* ===== 基础样式 ===== */
+* {
+  box-sizing: border-box;
+  border-color: hsl(var(--border));
+}
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ===== 自定义工具类 ===== */
+@utility bg-background {
+  background-color: hsl(var(--background));
+}
+
+@utility text-foreground {
+  color: hsl(var(--foreground));
+}
+
+@utility bg-primary {
+  background-color: hsl(var(--primary));
+}
+
+@utility text-primary {
+  color: hsl(var(--primary));
+}
+
+@utility bg-secondary {
+  background-color: hsl(var(--secondary));
+}
+
+@utility text-muted-foreground {
+  color: hsl(var(--muted-foreground));
+}
+
+@utility border-border {
+  border-color: hsl(var(--border));
+}
+
+/* ===== 玻璃态效果 - Apple Style Glassmorphism ===== */
+.glass {
+  background: hsl(var(--card) / 0.55);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid hsl(var(--border) / 0.4);
+}
+
+.glass-strong {
+  background: hsl(var(--card) / 0.72);
+  backdrop-filter: blur(48px) saturate(200%);
+  -webkit-backdrop-filter: blur(48px) saturate(200%);
+  border: 1px solid hsl(var(--border) / 0.5);
+}
+
+.glass-ultra {
+  background: hsl(var(--card) / 0.45);
+  backdrop-filter: blur(64px) saturate(220%);
+  -webkit-backdrop-filter: blur(64px) saturate(220%);
+  border: 1px solid hsl(0 0% 100% / 0.2);
+  box-shadow: 
+    0 8px 32px hsl(var(--primary) / 0.15),
+    inset 0 1px 0 hsl(0 0% 100% / 0.3),
+    inset 0 -1px 0 hsl(0 0% 0% / 0.05);
+}
+
+/* ===== 动画延迟类 ===== */
+.animation-delay-2000 {
+  animation-delay: 2s;
+}
+
+.animation-delay-3000 {
+  animation-delay: 3s;
+}
+
+.animation-delay-4000 {
+  animation-delay: 4s;
+}
+
+.animation-delay-5000 {
+  animation-delay: 5s;
+}
+
+.animation-delay-6000 {
+  animation-delay: 6s;
+}
+
+/* ===== 流动呼吸动画 ===== */
+@keyframes breathe1 {
+  0%, 100% { 
+    opacity: 0.6; 
+    transform: scale(1) translate(0, 0); 
+  }
+  50% { 
+    opacity: 1; 
+    transform: scale(1.15) translate(3%, 2%); 
+  }
+}
+
+@keyframes breathe2 {
+  0%, 100% { 
+    opacity: 0.5; 
+    transform: scale(1.1) translate(0, 0); 
+  }
+  50% { 
+    opacity: 0.9; 
+    transform: scale(1) translate(-2%, -3%); 
+  }
+}
+
+@keyframes breathe3 {
+  0%, 100% { 
+    opacity: 0.4; 
+    transform: scale(1) translate(0, 0); 
+  }
+  33% { 
+    opacity: 0.8; 
+    transform: scale(1.2) translate(2%, 1%); 
+  }
+  66% { 
+    opacity: 0.6; 
+    transform: scale(0.95) translate(-1%, 2%); 
+  }
+}
+
+@keyframes flowGradient {
+  0%, 100% { 
+    opacity: 0.5;
+    transform: translateX(-10%); 
+  }
+  50% { 
+    opacity: 1;
+    transform: translateX(10%); 
+  }
+}
+
+@keyframes flowDiagonal {
+  0%, 100% { 
+    opacity: 0.4;
+    transform: translate(-5%, -5%) rotate(0deg); 
+  }
+  33% { 
+    opacity: 0.8;
+    transform: translate(3%, 2%) rotate(1deg); 
+  }
+  66% { 
+    opacity: 0.6;
+    transform: translate(-2%, 3%) rotate(-1deg); 
+  }
+}
+
+@keyframes particleFlow {
+  0% { 
+    background-position: 0 0, 20px 20px; 
+  }
+  100% { 
+    background-position: 400px 200px, 420px 220px; 
+  }
+}
+
+/* ===== 自定义滚动条 ===== */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--primary) / 0.3);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--primary) / 0.5);
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: hsl(var(--primary) / 0.4);
+  border-radius: 10px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--primary) / 0.6);
+}
+
+/* ===== 打字动画 ===== */
+.typing-dot {
+  animation: typing 1.4s infinite ease-in-out both;
+}
+
+.typing-dot:nth-child(1) {
+  animation-delay: -0.32s;
+}
+
+.typing-dot:nth-child(2) {
+  animation-delay: -0.16s;
+}
+
+@keyframes typing {
+  0%,
+  80%,
+  100% {
+    transform: scale(0);
+  }
+  40% {
+    transform: scale(1);
+  }
+}
+

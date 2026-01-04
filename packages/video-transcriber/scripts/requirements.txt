@@ -1,0 +1,33 @@
+# Video Transcriber - Python 依赖
+# 
+# 安装命令：pip install -r requirements.txt
+# 
+# 注意：还需要系统安装 FFmpeg
+#   - macOS: brew install ffmpeg
+#   - Ubuntu: sudo apt install ffmpeg
+#   - Windows: https://ffmpeg.org/download.html
+
+# Whisper 语音识别（优化版本，速度更快）
+faster-whisper>=1.0.0
+
+# 数值计算
+numpy>=1.24.0
+
+# 信号处理（音频分析）
+scipy>=1.11.0
+
+# 汉字拼音（发音权重分析）
+pypinyin>=0.49.0
+
+# 音频处理
+librosa>=0.10.0
+
+# 视频/音频处理
+ffmpeg-python>=0.2.0
+
+# 进度条
+tqdm>=4.66.0
+
+# 命令行参数解析
+click>=8.1.0
+
