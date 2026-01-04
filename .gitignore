@@ -38,7 +38,12 @@ venv/
 packages/video-transcriber/scripts/uploads/
 packages/video-transcriber/scripts/outputs/
 
-# Large media files (optional - uncomment if you don't want to track them)
-# *.mp4
-# *.mov
-# *.mp3
+# Large video files - stored locally, not in git
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.wmv
+
+# Keep static thumbnails (small jpg/png files)
+!public/thumbnails/
