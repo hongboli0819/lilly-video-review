@@ -2,6 +2,8 @@
  * L-Core 输入/输出类型定义
  */
 
+import { VIDEO_URLS } from "../config/videoUrls";
+
 export interface LandingConfig {
   welcomeLine1: string;
   welcomeLine2: string;
@@ -14,7 +16,7 @@ export interface LandingConfig {
 export const DEFAULT_LANDING_CONFIG: LandingConfig = {
   welcomeLine1: "Welcome to Lilly's",
   welcomeLine2: "AI Content Engine",
-  videoSrc: "/303dd27c3215b9b9404a1fd802cbd0eb_raw.mp4",
+  videoSrc: VIDEO_URLS.ENTRY_VIDEO_RAW,
   buttonText: "开始探索",
   navigateTo: "/app",
   brandColor: "213, 44, 30", // 礼来红 rgb(213, 44, 30)

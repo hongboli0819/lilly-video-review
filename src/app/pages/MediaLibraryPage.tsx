@@ -6,7 +6,7 @@ import {
   ClockIcon,
   PlayCircleIcon,
 } from "@/shared/ui/Icon";
-// VideoThumbnail removed - using static thumbnail images instead
+import { VideoThumbnail } from "@/shared/ui/VideoThumbnail";
 import { FAKE_VIDEOS } from "@/core/data/fakeVideos";
 import { MediaVideo, formatDuration } from "@/core/types/media";
 
@@ -196,12 +196,12 @@ export const MediaLibraryPage: React.FC = () => {
                 }}
                 onClick={() => handleVideoClick(video.id)}
               >
-                {/* 封面 - 使用静态缩略图 */}
+                {/* 封面 - 使用视频首帧 */}
                 <div className="relative aspect-video overflow-hidden">
-                  <img
-                    src={video.thumbnail}
+                  <VideoThumbnail
+                    videoUrl={video.videoUrl}
                     alt={video.title}
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                    className="w-full h-full transition-transform duration-500 group-hover:scale-110"
                   />
                   {/* 播放按钮遮罩 */}
                   <div className="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-all duration-300 flex items-center justify-center">

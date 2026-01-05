@@ -16,6 +16,7 @@ import {
   GalleryVideoItem,
   CollectedData,
 } from './types';
+import { VIDEO_URLS } from '../../config/videoUrls';
 
 // 基础时间戳（接续精细编辑阶段）
 const BASE_TIME = 1735714200000 + 1020000;
@@ -124,11 +125,11 @@ export const msg_9_3_generating: ProgressMessage = {
  */
 const galleryVideos: GalleryVideoItem[] = [
   // 原版 16:9
-  { id: 'g_1', title: '肥胖：一种需要长期管理的慢性病', channel: '原版', format: '16:9', duration: '02:00', thumbnailUrl: '/thumbnails/video1_cover.jpg', previewUrl: '/礼来/原版.mov', canEdit: true },
-  { id: 'g_2', title: '体重反弹的真相：为什么减肥需要长期坚持', channel: '原版', format: '16:9', duration: '02:00', thumbnailUrl: '/thumbnails/video2_cover.jpg', previewUrl: '/礼来/原版.mov', canEdit: true },
+  { id: 'g_1', title: '肥胖：一种需要长期管理的慢性病', channel: '原版', format: '16:9', duration: '02:00', thumbnailUrl: '/thumbnails/video1_cover.jpg', previewUrl: VIDEO_URLS.LILLY_ORIGINAL, canEdit: true },
+  { id: 'g_2', title: '体重反弹的真相：为什么减肥需要长期坚持', channel: '原版', format: '16:9', duration: '02:00', thumbnailUrl: '/thumbnails/video2_cover.jpg', previewUrl: VIDEO_URLS.LILLY_ORIGINAL, canEdit: true },
   // 延展版 9:16
-  { id: 'g_3', title: '肥胖：一种需要长期管理的慢性病', channel: '延展版', format: '9:16', duration: '02:00', thumbnailUrl: '/thumbnails/video3_cover.jpg', previewUrl: '/礼来/延展版.mp4', canEdit: true },
-  { id: 'g_4', title: '体重反弹的真相：为什么减肥需要长期坚持', channel: '延展版', format: '9:16', duration: '02:00', thumbnailUrl: '/thumbnails/video4_cover.jpg', previewUrl: '/礼来/延展版.mp4', canEdit: true },
+  { id: 'g_3', title: '肥胖：一种需要长期管理的慢性病', channel: '延展版', format: '9:16', duration: '02:00', thumbnailUrl: '/thumbnails/video3_cover.jpg', previewUrl: VIDEO_URLS.LILLY_EXTENDED, canEdit: true },
+  { id: 'g_4', title: '体重反弹的真相：为什么减肥需要长期坚持', channel: '延展版', format: '9:16', duration: '02:00', thumbnailUrl: '/thumbnails/video4_cover.jpg', previewUrl: VIDEO_URLS.LILLY_EXTENDED, canEdit: true },
 ];
 
 /**

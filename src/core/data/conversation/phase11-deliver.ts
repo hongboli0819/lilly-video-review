@@ -16,6 +16,7 @@ import {
   CompletionStats,
   CollectedData,
 } from './types';
+import { VIDEO_URLS } from '../../config/videoUrls';
 
 // 基础时间戳（接续 Phase 10）
 const BASE_TIME = 1735714200000 + 1250000;
@@ -46,7 +47,7 @@ const channelOutputs: ChannelOutput[] = [
         duration: '02:00',
         format: '16:9 1920×1080',
         thumbnailUrl: '/thumbnails/video1_cover.jpg',
-        previewUrl: '/礼来/原版.mov',
+        previewUrl: VIDEO_URLS.LILLY_ORIGINAL,
         downloadUrl: '/download/out_1.mp4',
         confirmed: true,
       },
@@ -56,7 +57,7 @@ const channelOutputs: ChannelOutput[] = [
         duration: '02:00',
         format: '16:9 1920×1080',
         thumbnailUrl: '/thumbnails/video2_cover.jpg',
-        previewUrl: '/礼来/原版.mov',
+        previewUrl: VIDEO_URLS.LILLY_ORIGINAL,
         downloadUrl: '/download/out_2.mp4',
         confirmed: true,
       },
@@ -72,7 +73,7 @@ const channelOutputs: ChannelOutput[] = [
         duration: '02:00',
         format: '9:16 1080×1920',
         thumbnailUrl: '/thumbnails/video3_cover.jpg',
-        previewUrl: '/礼来/延展版.mp4',
+        previewUrl: VIDEO_URLS.LILLY_EXTENDED,
         downloadUrl: '/download/out_3.mp4',
         confirmed: true,
       },
@@ -82,7 +83,7 @@ const channelOutputs: ChannelOutput[] = [
         duration: '02:00',
         format: '9:16 1080×1920',
         thumbnailUrl: '/thumbnails/video4_cover.jpg',
-        previewUrl: '/礼来/延展版.mp4',
+        previewUrl: VIDEO_URLS.LILLY_EXTENDED,
         downloadUrl: '/download/out_4.mp4',
         confirmed: true,
       },

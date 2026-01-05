@@ -3,6 +3,7 @@
  */
 
 import { MediaVideo, VideoSegment } from "../types/media";
+import { VIDEO_URLS } from "../config/videoUrls";
 
 // 真实视频分段数据 - 肥胖症长期管理专题讲座
 // 基于 88bc2e4f.mp4 的转录结果，按语义主题划分
@@ -57,8 +58,8 @@ const realSegments1: VideoSegment[] = [
   },
 ];
 
-// 真实视频路径 - 位于 public 目录
-const REAL_VIDEO_URL = "/88bc2e4f.mp4";
+// 真实视频路径 - 使用 Supabase Storage
+const REAL_VIDEO_URL = VIDEO_URLS.LECTURE_VIDEO;
 
 // 视频列表 - 使用真实视频
 export const FAKE_VIDEOS: MediaVideo[] = [

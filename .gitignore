@@ -38,12 +38,13 @@ venv/
 packages/video-transcriber/scripts/uploads/
 packages/video-transcriber/scripts/outputs/
 
-# Large video files - stored locally, not in git
+# Large media files - stored in Supabase Storage
 *.mp4
 *.mov
+*.mp3
 *.avi
 *.mkv
-*.wmv
+*.webm
 
-# Keep static thumbnails (small jpg/png files)
-!public/thumbnails/
+# Compressed video output folder
+public/compressed/
